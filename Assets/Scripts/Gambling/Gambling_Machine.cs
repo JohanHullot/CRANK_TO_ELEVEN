@@ -10,7 +10,7 @@ public class Gambling_Machine : MonoBehaviour
     public Machine_Lever lever;
 
     int mise;
-    string[] gambling_values = {"7", "6", "67", "Fuck hand", "Star", "Moon", "FA", "CHO", "AI", "0"};
+    string[] gambling_values = {"7", "6", "67", "Fuck_hand", "Star", "Moon", "FA", "CHO", "AI", "0"};
     List<string> out_values = new List<string>{"0","0","0"};
 
     public void Rolls(bool is_player)
