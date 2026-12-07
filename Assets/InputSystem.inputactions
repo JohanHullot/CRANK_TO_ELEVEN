@@ -27,9 +27,9 @@
                     "priority": 0
                 },
                 {
-                    "name": "Shoot",
+                    "name": "Interact",
                     "type": "Button",
-                    "id": "5acd350a-6cff-41d6-8126-afd73c68e6d3",
+                    "id": "1f5c83a1-6791-41d2-bbf5-1c5b8c7b015c",
                     "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
@@ -106,12 +106,12 @@
                 },
                 {
                     "name": "",
-                    "id": "b0a29865-e29c-410b-bd85-e5315ce7b771",
-                    "path": "<Mouse>/leftButton",
+                    "id": "35edd28e-2c98-4677-b56b-f26ce2b91000",
+                    "path": "<Keyboard>/e",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "Shoot",
+                    "action": "Interact",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }
