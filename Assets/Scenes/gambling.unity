@@ -350,6 +350,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Machine_Lever
   text_ui: {fileID: 2206351642019387398}
+  label: {fileID: 6372405793561485876}
   interactInput: {fileID: 8507465042474971525, guid: d0aab766b63e8dc12a20be6ba251ae51, type: 3}
   is_interacted: 0
   gamblingMachine: {fileID: 1165003254}
@@ -865,7 +866,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 697165226d83155459daa97caf35e06f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerStats
-  money: 0
+  money: 11
+  frustration: 0
 --- !u!1 &1777058860
 GameObject:
   m_ObjectHideFlags: 0

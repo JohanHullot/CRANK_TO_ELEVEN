@@ -1,11 +1,13 @@
 using System;
 using System.Collections;
+using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
 public class Cursor_Interacting_Object : MonoBehaviour
 {
     public Canvas text_ui;
+    public TextMeshProUGUI label;
     public InputActionReference interactInput;
     int check_c_hovered = 0;
     int c_hovered = 0;
