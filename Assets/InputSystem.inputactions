@@ -25,16 +25,6 @@
                     "interactions": "",
                     "initialStateCheck": false,
                     "priority": 0
-                },
-                {
-                    "name": "Interact",
-                    "type": "Button",
-                    "id": "1f5c83a1-6791-41d2-bbf5-1c5b8c7b015c",
-                    "expectedControlType": "",
-                    "processors": "",
-                    "interactions": "",
-                    "initialStateCheck": false,
-                    "priority": 0
                 }
             ],
             "bindings": [
@@ -103,10 +93,28 @@
                     "action": "Jump",
                     "isComposite": false,
                     "isPartOfComposite": false
-                },
+                }
+            ]
+        },
+        {
+            "name": "Gambling",
+            "id": "51b18965-2072-4fa3-9948-1741be6a1a7f",
+            "actions": [
+                {
+                    "name": "Interact",
+                    "type": "Button",
+                    "id": "529c8e11-59fb-4923-bfbb-dadb547c8199",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                }
+            ],
+            "bindings": [
                 {
                     "name": "",
-                    "id": "35edd28e-2c98-4677-b56b-f26ce2b91000",
+                    "id": "3c52d45a-b33d-4b56-92bb-713c6b3bc83f",
                     "path": "<Keyboard>/e",
                     "interactions": "",
                     "processors": "",
