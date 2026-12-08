@@ -1,16 +1,24 @@
 using System;
 using System.Collections;
+using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
 public class Cursor_Interacting_Object : MonoBehaviour
 {
     public Canvas text_ui;
+    public TextMeshProUGUI label;
     public InputActionReference interactInput;
     int check_c_hovered = 0;
     int c_hovered = 0;
     bool is_hovered = false;
     public bool is_interacted = false;
+
+    public virtual void Set_Interacted(bool b)
+    {
+        is_interacted = b;
+    }
+
 
     public virtual void Hovered()
     {
@@ -27,7 +35,6 @@ public class Cursor_Interacting_Object : MonoBehaviour
         interactInput.action.performed += On_Interact;
         StartCoroutine(Activate_Hover());
     }
-    
 
     IEnumerator Activate_Hover()
     {

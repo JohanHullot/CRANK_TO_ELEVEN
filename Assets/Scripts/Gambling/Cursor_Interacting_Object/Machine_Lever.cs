@@ -1,17 +1,43 @@
+using System.Collections;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class Machine_Lever : Cursor_Interacting_Object
 {
     public Gambling_Machine gamblingMachine;
 
+
+    public override void Set_Interacted(bool b)
+    {
+        base.Set_Interacted(b);
+        label.enabled = !b;
+    }
     public override void Hovered()
     {
         base.Hovered();
+
+        label.text = "Do a machine roll !";
+        if (gamblingMachine.playerStats.frustration == 10)
+            label.text = "ALL IN !!!!!";
+
+        if (gamblingMachine.playerStats.money == 0)
+            label.text = "You are sick, poor.";
     }
 
     public override void Interact(bool is_player)
     {
+        if (gamblingMachine.playerStats.money == 0)
+            return;
+
         GetComponent<Animator>().SetBool("IsPulled", true);
+        label.enabled = false;
+        StartCoroutine(to_rolls_coroutine(is_player));
+    }
+
+    IEnumerator to_rolls_coroutine(bool is_player)
+    {
+        yield return new WaitForSeconds(0.2f);
         gamblingMachine.Rolls(is_player);
     }
+    
 }
