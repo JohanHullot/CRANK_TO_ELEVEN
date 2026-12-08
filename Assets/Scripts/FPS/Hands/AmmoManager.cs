@@ -1,5 +1,5 @@
+using System;
 using System.Collections.Generic;
-using Unity.VisualScripting;
 using UnityEngine;
 
 public class AmmoManager : MonoBehaviour
@@ -10,6 +10,7 @@ public class AmmoManager : MonoBehaviour
     [SerializeField] private float tokenHeight;
 
     public int Count{get{return count;}}
+    public event Action OnAmmoChange;
 
     private int currentStack = 0;
     private List<List<GameObject>> ammo = new List<List<GameObject>>()
@@ -22,6 +23,7 @@ public class AmmoManager : MonoBehaviour
     void Start()
     {
         SpawnAmmo();
+        OnAmmoChange?.Invoke();
     }
 
     private void SpawnAmmo()
@@ -46,7 +48,7 @@ public class AmmoManager : MonoBehaviour
             
         Quaternion rotation = Quaternion.Euler(
             0f,
-            Random.Range(0f, 360f),
+            UnityEngine.Random.Range(0f, 360f),
             0f
         );
 
@@ -59,6 +61,8 @@ public class AmmoManager : MonoBehaviour
         currentStack = Increment(currentStack);
 
         count += 1;
+
+        OnAmmoChange?.Invoke();
     }
 
     public void RemoveAmmo()
@@ -69,6 +73,8 @@ public class AmmoManager : MonoBehaviour
         Destroy(token);
 
         count -= 1;
+        
+        OnAmmoChange?.Invoke();
     }
 
     private int Increment(int index)

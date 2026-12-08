@@ -4,13 +4,16 @@ using UnityEngine.InputSystem;
 public class ShootAnimationController : MonoBehaviour
 {
     [SerializeField] private InputActionReference shootInput;
+    [SerializeField] private float speedMultiplier;
+
+    public float SpeedMultiplier{get {return speedMultiplier;} set {speedMultiplier = value;}}
 
     private Animator animator;
 
     void Awake()
     {
         animator = GetComponent<Animator>();
-        animator.speed = 1f;
+        animator.speed = speedMultiplier;
     }
 
     void OnEnable()
@@ -33,5 +36,10 @@ public class ShootAnimationController : MonoBehaviour
     private void CancelShoot(InputAction.CallbackContext context)
     {
         animator.SetBool("Shooting", false);
+    }
+
+    public void UpdateSpeed()
+    {
+        animator.speed = speedMultiplier;
     }
 }

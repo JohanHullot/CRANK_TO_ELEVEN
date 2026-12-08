@@ -52,8 +52,13 @@ public class TokenManager : MonoBehaviour
         projectile.layer = gameObject.layer;
         
         projectile.AddComponent<ProjectileManager>();
+
         Rigidbody rb = projectile.AddComponent<Rigidbody>();
         rb.interpolation = RigidbodyInterpolation.Interpolate;
+        rb.collisionDetectionMode = CollisionDetectionMode.ContinuousDynamic;
+
+        SphereCollider sc = projectile.GetComponent<SphereCollider>();
+        sc.enabled = true;
 
         rb.linearVelocity = (direction * travelSpeed);
     }
