@@ -31,7 +31,7 @@ public class Gambling_Machine : MonoBehaviour
 
         for (int i = 0; i < 3; ++i)
         {
-            out_values[i] = gambling_values[Random.Range(0, gambling_values.Length - 1)];
+            out_values[i] = gambling_values[Random.Range(0, gambling_values.Length)];
         }
 
         print("ROLLINNNGG !!!!!");

@@ -422,7 +422,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Machine_Lever
   text_ui: {fileID: 2206351642019387398}
   label: {fileID: 6372405793561485876}
-  interactInput: {fileID: 8507465042474971525, guid: d0aab766b63e8dc12a20be6ba251ae51, type: 3}
+  interactInput: {fileID: -3427424302793113481, guid: d0aab766b63e8dc12a20be6ba251ae51, type: 3}
   is_interacted: 0
   gamblingMachine: {fileID: 1165003254}
 --- !u!95 &186983587
