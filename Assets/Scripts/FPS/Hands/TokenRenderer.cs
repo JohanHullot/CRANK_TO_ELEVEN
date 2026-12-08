@@ -20,14 +20,12 @@ public class TokenRenderer : MonoBehaviour
         if (ammoManager.Count > 0)
         {
             mesh.enabled = true;
+            ammoManager.RemoveAmmo();
         }
     }
 
     public void DisableToken()
     {
-        if (ammoManager.Count > 0)
-        {
-            mesh.enabled = false;
-        }
+        mesh.enabled = false;
     }
 }

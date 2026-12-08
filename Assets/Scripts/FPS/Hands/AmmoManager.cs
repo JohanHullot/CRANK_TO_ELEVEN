@@ -26,28 +26,49 @@ public class AmmoManager : MonoBehaviour
 
     private void SpawnAmmo()
     {
-        for (int i = 0; i < Count; i++)
+        int c = count;
+
+        for (int i = 0; i < c; i++)
         {
-            Vector3 position = new Vector3(
+            AddAmmo();
+        }
+
+        count = c;
+    }
+
+    public void AddAmmo()
+    {
+        Vector3 position = new Vector3(
                 stacks[currentStack].x,
                 stacks[currentStack].y + ammo[currentStack].Count * tokenHeight,
                 stacks[currentStack].z
                 );
             
-            Quaternion rotation = Quaternion.Euler(
-                0f,
-                Random.Range(0f, 360f),
-                0f
-            );
+        Quaternion rotation = Quaternion.Euler(
+            0f,
+            Random.Range(0f, 360f),
+            0f
+        );
 
-            GameObject token = Instantiate(tokenPrefab, transform);
-            token.layer = gameObject.layer;
-            token.transform.localPosition = position;
-            token.transform.localRotation = rotation;
+        GameObject token = Instantiate(tokenPrefab, transform);
+        token.layer = gameObject.layer;
+        token.transform.localPosition = position;
+        token.transform.localRotation = rotation;
 
-            ammo[currentStack].Add(token);
-            currentStack = Increment(currentStack);
-        }
+        ammo[currentStack].Add(token);
+        currentStack = Increment(currentStack);
+
+        count += 1;
+    }
+
+    public void RemoveAmmo()
+    {
+        currentStack = Decrement(currentStack);
+        GameObject token = ammo[currentStack][ammo[currentStack].Count - 1];
+        ammo[currentStack].RemoveAt(ammo[currentStack].Count - 1);
+        Destroy(token);
+
+        count -= 1;
     }
 
     private int Increment(int index)
