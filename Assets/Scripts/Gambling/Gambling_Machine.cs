@@ -6,6 +6,13 @@ using UnityEngine;
 
 public class Gambling_Machine : MonoBehaviour
 {
+
+    public AudioSource roll_sound;
+    public AudioSource win_sound;
+    public AudioSource six_seven_sound;
+    public AudioSource lucky_sound;
+    public AudioSource staf_sound;
+    public AudioSource loser_sound;
     public PlayerStats playerStats;
     public Machine_Lever lever;
     public UI_Gambling_Machine ui_Gambling_Machine;
@@ -35,6 +42,7 @@ public class Gambling_Machine : MonoBehaviour
         }
 
         print("ROLLINNNGG !!!!!");
+        roll_sound.Play();
         Debug.Log("Result : "+ out_values[0]+ out_values[1]+ out_values[2]);
 
         StartCoroutine(Reset_Interaction(5.5f, is_player));
@@ -62,6 +70,7 @@ public class Gambling_Machine : MonoBehaviour
         {
             mult_value = 7;
             additional_f = -3;
+            lucky_sound.Play();
         }
         else if (out_values.Count(n => n == "6") == 3)
         {
@@ -81,6 +90,7 @@ public class Gambling_Machine : MonoBehaviour
             if (six == 1 && seven == 1)
             {
                 additional_value += 67;
+                six_seven_sound.Play();
             }
         }
         else if (out_values.Contains("Moon"))
@@ -96,38 +106,48 @@ public class Gambling_Machine : MonoBehaviour
                 streak = 0;
             
             additional_value += star_value * streak;
+            if (additional_value > 0)
+                win_sound.Play();
         }
         else if (out_values.Contains("Fuck Hand"))
         {
-            int fa = 0;
-            int cho = 0;
-            foreach(string value in out_values)
+            if (out_values.Contains("AI"))
             {
-                if (value == "FA")
-                    fa++;
-                else if (value == "CHO")
-                    cho++;
+                int streak = 0;
+                foreach(string value in out_values)
+                {
+                    if (value == "Fuck Hand")
+                        streak++;
+                }
+                if (streak >= 2)
+                {
+                    additional_value += 50;
+                    win_sound.Play();
+                }
             }
-            if (fa == 1 && cho == 1)
+            else
             {
-                additional_value += 100;
-            }
-        }
-        else if (out_values.Contains("AI"))
-        {
-            int streak = 0;
-            foreach(string value in out_values)
-            {
-                if (value == "Fuck Hand")
-                    streak++;
-            }
-            if (streak >= 2)
-            {
-                additional_value += 50;
+                int fa = 0;
+                int cho = 0;
+                foreach(string value in out_values)
+                {
+                    if (value == "FA")
+                        fa++;
+                    else if (value == "CHO")
+                        cho++;
+                }
+                if (fa == 1 && cho == 1)
+                {
+                    additional_value += 100;
+                    staf_sound.Play();
+                }
             }
         }
 
         win_value = mult_value * mise + additional_value;
+        if (win_value == 0)
+            loser_sound.Play();
+            
         playerStats.Add_Money(win_value);
 
         if (win_value == 0)

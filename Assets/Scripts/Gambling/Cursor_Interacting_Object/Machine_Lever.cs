@@ -5,6 +5,7 @@ using UnityEngine;
 public class Machine_Lever : Cursor_Interacting_Object
 {
     public Gambling_Machine gamblingMachine;
+    public AudioSource button_pressed_sound;
 
 
     public override void Set_Interacted(bool b)
@@ -36,7 +37,9 @@ public class Machine_Lever : Cursor_Interacting_Object
 
     IEnumerator to_rolls_coroutine(bool is_player)
     {
-        yield return new WaitForSeconds(0.2f);
+        yield return new WaitForSeconds(0.1f);
+        button_pressed_sound.Play();
+        yield return new WaitForSeconds(0.1f);
         gamblingMachine.Rolls(is_player);
     }
     

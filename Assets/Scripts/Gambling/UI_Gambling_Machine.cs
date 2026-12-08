@@ -40,7 +40,7 @@ public class UI_Gambling_Machine : MonoBehaviour
     public IEnumerator SetAnimationRoll(List<string> out_values)
     {
         float timed = 0;
-        float add_to_time = Time.deltaTime;
+        float add_to_time = 0.007f;
         while (timed < 1)
         {
             spin1.texture = gambling_textures[gambling_values[Random.Range(0, gambling_values.Length)]];
