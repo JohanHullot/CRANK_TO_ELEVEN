@@ -37,7 +37,7 @@ public class Gambling_Machine : MonoBehaviour
         print("ROLLINNNGG !!!!!");
         Debug.Log("Result : "+ out_values[0]+ out_values[1]+ out_values[2]);
 
-        StartCoroutine(Reset_Interaction(5, is_player));
+        StartCoroutine(Reset_Interaction(5.5f, is_player));
         StartCoroutine(ui_Gambling_Machine.SetAnimationRoll(out_values));
     }
 

@@ -12,6 +12,8 @@ public class PlayerStats : MonoBehaviour
     Coroutine v_anim_add_money;
     public int frustration = 0;
 
+    public FRUSTRATION_Progress_Bar ui_frustration_bar;
+
 
     private void Start() {
         ui_money_supplementaries.enabled = false;
@@ -56,5 +58,10 @@ public class PlayerStats : MonoBehaviour
         print("frustration add " + nb);
         if (frustration == 11)
             print("DOOM COMING MOUOAHAHAHAH");
+        
+        if (frustration < 0)
+            frustration = 0;
+
+        ui_frustration_bar.refresh_frustration_ui();
     }
 }
