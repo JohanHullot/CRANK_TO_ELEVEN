@@ -277,7 +277,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AmmoManager
   tokenPrefab: {fileID: 493684266069331992, guid: 5f56957bcb53c9c7e934a606a25875fd, type: 3}
-  count: 0
+  count: 50
+  stacks:
+  - {x: -0.026, y: 0.0053, z: 0.035}
+  - {x: 0.024, y: 0, z: 0.021}
+  - {x: -0.006, y: -0.0077, z: -0.011}
+  tokenHeight: 0.0075
 --- !u!1 &177298332
 GameObject:
   m_ObjectHideFlags: 0
@@ -1916,6 +1921,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TokenRenderer
   token: {fileID: 1477330150}
+  ammo: {fileID: 159655219}
 --- !u!4 &1605150885 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 3014932026728026576, guid: be696896accea9860804e92344c94818, type: 3}
