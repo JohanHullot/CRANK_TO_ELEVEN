@@ -4,7 +4,7 @@ public class ProjectileManager : MonoBehaviour
 {
     void Start()
     {
-        transform.localScale *= 4f;
+        transform.localScale *= 3f;
     }
 
     void Update()

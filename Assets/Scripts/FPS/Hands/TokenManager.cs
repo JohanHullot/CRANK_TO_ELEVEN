@@ -10,6 +10,7 @@ public class TokenManager : MonoBehaviour
     
     private MeshRenderer mesh;
     private AmmoManager ammoManager;
+    private bool canShoot = true;
 
     void Awake()
     {
@@ -19,7 +20,7 @@ public class TokenManager : MonoBehaviour
 
     public void EnableToken()
     {
-        if (ammoManager.Count > 0)
+        if (ammoManager.Count >= 1)
         {
             mesh.enabled = true;
             ammoManager.RemoveAmmo();
@@ -28,7 +29,16 @@ public class TokenManager : MonoBehaviour
 
     public void DisableToken()
     {
-        ShootToken();
+        if (canShoot)
+        {
+            ShootToken();
+        }
+
+        if (ammoManager.Count == 0)
+        {
+            canShoot = false;
+        }
+        
         mesh.enabled = false;
     }
 
@@ -45,6 +55,6 @@ public class TokenManager : MonoBehaviour
         Rigidbody rb = projectile.AddComponent<Rigidbody>();
         rb.interpolation = RigidbodyInterpolation.Interpolate;
 
-        rb.AddForce(direction * travelSpeed, ForceMode.VelocityChange);
+        rb.linearVelocity = (direction * travelSpeed);
     }
 }

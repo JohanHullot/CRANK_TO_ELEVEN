@@ -157,7 +157,7 @@ MeshCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 5
-  m_Convex: 0
+  m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 10209, guid: 0000000000000000e000000000000000, type: 0}
 --- !u!23 &61826900
@@ -277,7 +277,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AmmoManager
   tokenPrefab: {fileID: 493684266069331992, guid: 5f56957bcb53c9c7e934a606a25875fd, type: 3}
-  count: 10
+  count: 3
   stacks:
   - {x: -0.026, y: 0.01, z: 0.035}
   - {x: 0.024, y: 0, z: 0.021}
@@ -1811,6 +1811,18 @@ PrefabInstance:
     - target: {fileID: 493684266069331992, guid: 5f56957bcb53c9c7e934a606a25875fd, type: 3}
       propertyPath: m_Layer
       value: 11
+      objectReference: {fileID: 0}
+    - target: {fileID: 3047311382199015761, guid: 5f56957bcb53c9c7e934a606a25875fd, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.55
+      objectReference: {fileID: 0}
+    - target: {fileID: 3047311382199015761, guid: 5f56957bcb53c9c7e934a606a25875fd, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.55
+      objectReference: {fileID: 0}
+    - target: {fileID: 3047311382199015761, guid: 5f56957bcb53c9c7e934a606a25875fd, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.55
       objectReference: {fileID: 0}
     - target: {fileID: 3047311382199015761, guid: 5f56957bcb53c9c7e934a606a25875fd, type: 3}
       propertyPath: m_LocalPosition.x
