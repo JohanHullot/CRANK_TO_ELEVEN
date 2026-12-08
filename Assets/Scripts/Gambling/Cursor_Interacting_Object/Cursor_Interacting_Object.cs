@@ -14,6 +14,12 @@ public class Cursor_Interacting_Object : MonoBehaviour
     bool is_hovered = false;
     public bool is_interacted = false;
 
+    public virtual void Set_Interacted(bool b)
+    {
+        is_interacted = b;
+    }
+
+
     public virtual void Hovered()
     {
         c_hovered++;
@@ -29,7 +35,6 @@ public class Cursor_Interacting_Object : MonoBehaviour
         interactInput.action.performed += On_Interact;
         StartCoroutine(Activate_Hover());
     }
-    
 
     IEnumerator Activate_Hover()
     {

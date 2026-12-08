@@ -8,6 +8,7 @@ public class Gambling_Machine : MonoBehaviour
 {
     public PlayerStats playerStats;
     public Machine_Lever lever;
+    public UI_Gambling_Machine ui_Gambling_Machine;
 
     int mise;
     string[] gambling_values = {"7", "6", "67", "Fuck_hand", "Star", "Moon", "FA", "CHO", "AI", "0"};
@@ -36,12 +37,8 @@ public class Gambling_Machine : MonoBehaviour
         print("ROLLINNNGG !!!!!");
         Debug.Log("Result : "+ out_values[0]+ out_values[1]+ out_values[2]);
 
-        StartCoroutine(Reset_Interaction(2));
-
-        if (is_player)
-        {
-            Calculate_Winning_Money();
-        }
+        StartCoroutine(Reset_Interaction(5, is_player));
+        StartCoroutine(ui_Gambling_Machine.SetAnimationRoll(out_values));
     }
 
     void Calculate_Winning_Money()
@@ -140,11 +137,17 @@ public class Gambling_Machine : MonoBehaviour
             playerStats.Add_Frustration(additional_f);
     }
 
-    IEnumerator Reset_Interaction(float time)
+    IEnumerator Reset_Interaction(float time, bool is_player)
     {
-        yield return new WaitForSeconds(time - 0.1f);
+        print("GOOO");
+        yield return new WaitForSeconds(time - 1f);
         lever.GetComponent<Animator>().SetBool("IsPulled", false);
-        yield return new WaitForSeconds(0.1f);
-        lever.is_interacted = false;
+        yield return new WaitForSeconds(1f);
+        if (is_player)
+        {
+            Calculate_Winning_Money();
+        }
+        lever.Set_Interacted(false);
+        
     }
 }
