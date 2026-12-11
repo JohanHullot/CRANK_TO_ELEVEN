@@ -12,6 +12,8 @@ public class PlayerStats : MonoBehaviour
     Coroutine v_anim_add_money;
     public int frustration = 0;
 
+    public GetDoomed getDoomed;
+
     public FRUSTRATION_Progress_Bar ui_frustration_bar;
 
 
@@ -57,7 +59,9 @@ public class PlayerStats : MonoBehaviour
         frustration += nb;
         print("frustration add " + nb);
         if (frustration == 11)
-            print("DOOM COMING MOUOAHAHAHAH");
+        {
+            getDoomed.StartToDoom();
+        }
         
         if (frustration < 0)
             frustration = 0;

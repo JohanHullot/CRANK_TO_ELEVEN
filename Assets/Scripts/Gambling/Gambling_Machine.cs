@@ -71,11 +71,11 @@ public class Gambling_Machine : MonoBehaviour
             additional_f = -3;
             lucky_sound.Play();
         }
-        else if (out_values.Count(n => n == "6") == 3)
+        if (out_values.Count(n => n == "6") == 3)
         {
             additional_f = 1;
         }
-        else if (out_values.Contains("67"))
+        if (out_values.Contains("67"))
         {
             int six = 0;
             int seven = 0;
@@ -88,11 +88,12 @@ public class Gambling_Machine : MonoBehaviour
             }
             if (six == 1 && seven == 1)
             {
+                mult_value = 1;
                 additional_value += 67;
                 six_seven_sound.Play();
             }
         }
-        else if (out_values.Contains("Moon"))
+        if (out_values.Contains("Moon"))
         {
             int streak = 1;
             int star_value = 0;
@@ -105,23 +106,27 @@ public class Gambling_Machine : MonoBehaviour
                 streak = 0;
             
             additional_value += star_value * streak;
-            if (additional_value > 0)
+            if (star_value * streak > 0)
+            {
+                mult_value = 1;
                 win_sound.Play();
+            }
         }
-        else if (out_values.Contains("Fuck Hand"))
+        if (out_values.Contains("Fuck_hand"))
         {
             if (out_values.Contains("AI"))
             {
                 int streak = 0;
                 foreach(string value in out_values)
                 {
-                    if (value == "Fuck Hand")
+                    if (value == "Fuck_hand")
                         streak++;
                 }
                 if (streak >= 2)
                 {
                     additional_value += 50;
                     win_sound.Play();
+                    mult_value = 1;
                 }
             }
             else
@@ -139,6 +144,7 @@ public class Gambling_Machine : MonoBehaviour
                 {
                     additional_value += 100;
                     staf_sound.Play();
+                    mult_value = 1;
                 }
             }
         }
