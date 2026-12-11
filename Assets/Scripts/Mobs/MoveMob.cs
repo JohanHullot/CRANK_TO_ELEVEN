@@ -14,7 +14,7 @@ public class MoveMob : MonoBehaviour
     bool has_attacked = false;
     public float reload_coodown = 2f;
     float time_without_attack = 0f;
-    float attack_range = 2.5f;
+    public float attack_range = 2.5f;
 
     private void Start() {
         attack = GetComponent<AttackMob>();
