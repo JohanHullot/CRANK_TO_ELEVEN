@@ -112,7 +112,6 @@ public class Gambling_Machine : MonoBehaviour
                 mult_value = 1;
                 win_sound.Play();
             }
-                
         }
         if (out_values.Contains("Fuck_hand"))
         {

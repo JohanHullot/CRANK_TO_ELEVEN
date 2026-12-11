@@ -86,6 +86,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Cursor_Pointer
   mainCamera: {fileID: 0}
+  max_distance: 3
 --- !u!1 &384907718601985058
 GameObject:
   m_ObjectHideFlags: 0
