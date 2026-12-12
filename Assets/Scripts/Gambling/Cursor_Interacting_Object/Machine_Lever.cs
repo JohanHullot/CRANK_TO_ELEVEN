@@ -22,7 +22,7 @@ public class Machine_Lever : Cursor_Interacting_Object
             label.text = "ALL IN !!!!!";
 
         if (gamblingMachine.playerStats.money == 0)
-            label.text = "You are sick, poor.";
+            label.text = "You know you're broke, right ?";
     }
 
     public override void Interact(bool is_player)

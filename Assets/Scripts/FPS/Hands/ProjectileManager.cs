@@ -24,7 +24,7 @@ public class ProjectileManager : MonoBehaviour
     {
         
         bounces += 1;
-        if (collision.gameObject.layer == LayerMask.NameToLayer("Player"))
+        if (collision.gameObject.layer == LayerMask.NameToLayer("Player") || collision.gameObject.layer == LayerMask.NameToLayer("MechantMonsieur"))
         {
             Destroy(gameObject);
         }
