@@ -24710,7 +24710,7 @@ MonoBehaviour:
   tokenPrefab: {fileID: 493684266069331992, guid: 5f56957bcb53c9c7e934a606a25875fd, type: 3}
   ammo: {fileID: 1619561187}
   camera: {fileID: 462372603}
-  travelSpeed: 50
+  travelSpeed: 75
 --- !u!114 &2001473340
 MonoBehaviour:
   m_ObjectHideFlags: 0
