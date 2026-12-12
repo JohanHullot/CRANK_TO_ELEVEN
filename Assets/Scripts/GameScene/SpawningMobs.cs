@@ -11,11 +11,12 @@ public class SpawningMobs : MonoBehaviour
     public float reload_time_spawning = 5;
     float reload_timer_spawning = 0;
 
-    public float number_unit_by_spawn = 1;
-
-    public float sec_btw_upMutl = 12;
+    public float number_unit_by_spawn = 3;
 
     public List<float> list_nubp;
+    public List<float> list_speed;
+    public List<float> list_strength;
+    public List<float> list_health;
     public Transform player_pos;
 
     int couting_SU = 0;
@@ -23,10 +24,20 @@ public class SpawningMobs : MonoBehaviour
 
     private void Start() {
         list_nubp.Add(0);
-        list_nubp.Add(1);
         list_nubp.Add(0);
-        list_nubp.Add(2);
         list_nubp.Add(0.5f);
+
+        list_speed.Add(0);
+        list_speed.Add(0.1f);
+        list_speed.Add(1f);
+
+        list_strength.Add(0);
+        list_strength.Add(1.1f);
+        list_strength.Add(0.5f);
+
+        list_health.Add(0);
+        list_health.Add(1.1f);
+        list_health.Add(0.2f);
     }
 
     public IEnumerator SpawnUnit()
@@ -45,7 +56,7 @@ public class SpawningMobs : MonoBehaviour
                     StartCoroutine(CreateUnitIntervalle(spawner1));
                 reload_timer_spawning = 0;
                 couting_SU++;
-                if (couting_SU > 0)
+                if (couting_SU > 1)
                 {
                     UpMultiplicator();
                     couting_SU = 0;
@@ -58,10 +69,19 @@ public class SpawningMobs : MonoBehaviour
     public void UpMultiplicator()
     {
         int indice = (list_nubp.Count - 1) - (counting_UM % (list_nubp.Count - 1));
+        number_unit_by_spawn += list_nubp[indice];
+        
+        StatsMob mobStats = MobPrefab.GetComponent<StatsMob>();
+
+        int i_sp = (list_speed.Count - 1) - (counting_UM % (list_speed.Count - 1));
+        int i_st = (list_strength.Count - 1) - (counting_UM % (list_strength.Count - 1));
+        int i_h = (list_health.Count - 1) - (counting_UM % (list_health.Count - 1));
+
         if (counting_UM % 2 == 0)
-            number_unit_by_spawn += list_nubp[indice];
+            mobStats.AddPlus(list_nubp[i_sp], list_nubp[i_st], list_nubp[i_h]);
         else
-            number_unit_by_spawn *= list_nubp[indice];
+            mobStats.AddMult(list_nubp[i_sp], list_nubp[i_st], list_nubp[i_h]);
+        
 
         print("number_unit_by_spawn : " + number_unit_by_spawn);
 

@@ -21780,8 +21780,12 @@ MonoBehaviour:
   spawner2: {fileID: 1456272765}
   MobPrefab: {fileID: 5845882308706413226}
   cancel: 1
-  reload_time_spawning: 10
-  number_unit_by_spawn: 1
+  reload_time_spawning: 5
+  number_unit_by_spawn: 3
+  list_nubp: []
+  list_speed: []
+  list_strength: []
+  list_health: []
   player_pos: {fileID: 1892282345}
 --- !u!4 &1893494996
 Transform:
@@ -25482,6 +25486,14 @@ PrefabInstance:
       propertyPath: attack_trigger
       value: 
       objectReference: {fileID: 838532625}
+    - target: {fileID: 2122862506861213325, guid: aa09dfe05bb410243a8885768fb95332, type: 3}
+      propertyPath: default_time_anim
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2122862506861213325, guid: aa09dfe05bb410243a8885768fb95332, type: 3}
+      propertyPath: default_timing_anim
+      value: 0.4
+      objectReference: {fileID: 0}
     - target: {fileID: 3045365893618803930, guid: aa09dfe05bb410243a8885768fb95332, type: 3}
       propertyPath: m_Name
       value: SecurityMan
@@ -25582,6 +25594,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StatsMob
   playerStats: {fileID: 1892282346}
+  defaultSpeed: 5
+  defaultStrength: 1
+  defaultHealth: 10
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
