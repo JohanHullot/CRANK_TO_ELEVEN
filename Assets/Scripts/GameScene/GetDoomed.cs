@@ -10,10 +10,14 @@ public class GetDoomed : MonoBehaviour
     public GameObject ui_doom;
 
 
+    public SpawningMobs cac_spawner;
+
+
     public void StartToDoom()
     {
         StartCoroutine(set_hand());
         ui_doom.SetActive(true);
+        StartCoroutine(cac_spawner.SpawnUnit());
     }
 
     IEnumerator set_hand()

@@ -16,6 +16,8 @@ public class PlayerStats : MonoBehaviour
 
     public FRUSTRATION_Progress_Bar ui_frustration_bar;
 
+    public float tokenDamage = 1;
+
 
     private void Start() {
         ui_money_supplementaries.enabled = false;
@@ -50,6 +52,8 @@ public class PlayerStats : MonoBehaviour
         final_text += nb.ToString();
         ui_money_supplementaries.text = final_text;
         yield return new WaitForSeconds(1f);
+        ui_money_number.text = money.ToString();
+        yield return new WaitForNextFrameUnit();
         ui_money_number.text = money.ToString();
         ui_money_supplementaries.enabled = false;
     }

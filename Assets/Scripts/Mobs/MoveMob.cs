@@ -1,4 +1,5 @@
 using System.Collections;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.AI;
 
@@ -22,6 +23,12 @@ public class MoveMob : MonoBehaviour
 
 
     private void Update() {
+        if (transform.position.y < -10)
+        {
+            Destroy(gameObject);
+            return;
+        }
+
         time_without_attack += Time.deltaTime;
 
         if (time_without_attack > attack.time_anim && has_attacked)
@@ -54,7 +61,7 @@ public class MoveMob : MonoBehaviour
         {
             if (!has_attacked)
             {
-                print("Attack is begin");
+                //print("Attack is begin");
                 GetComponent<Animator>().SetBool("IsAttacking", true);
                 attack.Attack_Anim();
                 has_attacked = true;

@@ -203,7 +203,6 @@ GameObject:
   - component: {fileID: 3695017366421671003}
   - component: {fileID: 2634547011405643902}
   - component: {fileID: 8042743921148808455}
-  - component: {fileID: 4395690059843969663}
   - component: {fileID: 7831316898014719069}
   - component: {fileID: 4400089480680319766}
   - component: {fileID: 8411119834892339875}
@@ -277,19 +276,6 @@ MonoBehaviour:
   m_BlockingMask:
     serializedVersion: 2
     m_Bits: 4294967295
---- !u!114 &4395690059843969663
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 838364874496234758}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f0cfdf78a6e2bb44b958bb028a21bc25, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::UI_See_You
-  target: {fileID: 0}
 --- !u!114 &7831316898014719069
 MonoBehaviour:
   m_ObjectHideFlags: 0
