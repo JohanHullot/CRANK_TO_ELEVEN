@@ -8,6 +8,7 @@ public class GetDoomed : MonoBehaviour
     public GameObject hands;
     public Vector3 hands_finale_pos;
     public GameObject ui_doom;
+    public AudioSource music;
 
 
     public SpawningMobs cac_spawner;
@@ -18,6 +19,7 @@ public class GetDoomed : MonoBehaviour
         StartCoroutine(set_hand());
         ui_doom.SetActive(true);
         StartCoroutine(cac_spawner.SpawnUnit());
+        StartCoroutine(PlayMusicAfterDelay(2f));
     }
 
     IEnumerator set_hand()
@@ -29,6 +31,12 @@ public class GetDoomed : MonoBehaviour
             yield return new WaitForNextFrameUnit();
             hands.transform.localPosition = Vector3.Lerp(hands.transform.localPosition, hands_finale_pos, Time.deltaTime * 10);
         }
+    }
+
+    private IEnumerator PlayMusicAfterDelay(float delay)
+    {
+        yield return new WaitForSeconds(delay);
+        music.Play();
     }
 
 }
