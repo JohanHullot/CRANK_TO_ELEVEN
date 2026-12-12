@@ -49,13 +49,14 @@ public class TokenManager : MonoBehaviour
         Vector3 direction = (targetPos - launchPos.position).normalized;
 
         GameObject projectile = Instantiate(tokenPrefab, launchPos.position, launchPos.rotation);
-        projectile.layer = gameObject.layer;
+        //projectile.layer = gameObject.layer;
+        //print("My layer"+ LayerMask.LayerToName(projectile.layer));
         
         projectile.AddComponent<ProjectileManager>();
 
         Rigidbody rb = projectile.AddComponent<Rigidbody>();
         rb.interpolation = RigidbodyInterpolation.Interpolate;
-        rb.collisionDetectionMode = CollisionDetectionMode.ContinuousDynamic;
+        rb.collisionDetectionMode = CollisionDetectionMode.Continuous;
 
         SphereCollider sc = projectile.GetComponent<SphereCollider>();
         sc.enabled = true;

@@ -173,6 +173,5 @@ public class Gambling_Machine : MonoBehaviour
             Calculate_Winning_Money();
         }
         lever.Set_Interacted(false);
-        
     }
 }
