@@ -4,21 +4,21 @@ using UnityEngine;
 
 public class GetDoomed : MonoBehaviour
 {
-
     public GameObject hands;
     public Vector3 hands_finale_pos;
     public GameObject ui_doom;
     public AudioSource music;
 
 
-    public SpawningMobs cac_spawner;
+    public List<SpawningMobs> spawners;
 
 
     public void StartToDoom()
     {
         StartCoroutine(set_hand());
         ui_doom.SetActive(true);
-        StartCoroutine(cac_spawner.SpawnUnit());
+        foreach (SpawningMobs spawner in spawners)
+            StartCoroutine(spawner.SpawnUnit());
         StartCoroutine(PlayMusicAfterDelay(2f));
     }
 
@@ -38,6 +38,4 @@ public class GetDoomed : MonoBehaviour
         yield return new WaitForSeconds(delay);
         music.Play();
     }
-
 }
-
