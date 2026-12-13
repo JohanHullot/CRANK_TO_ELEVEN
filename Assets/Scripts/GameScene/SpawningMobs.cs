@@ -9,7 +9,7 @@ public class SpawningMobs : MonoBehaviour
     public GameObject MobPrefab;
     public bool cancel = true;
     public float reload_time_spawning = 5;
-    float reload_timer_spawning = 0;
+    public float reload_timer_spawning = 5;
 
     public float number_unit_by_spawn = 3;
 
@@ -22,23 +22,23 @@ public class SpawningMobs : MonoBehaviour
     int couting_SU = 0;
     int counting_UM = 0;
 
-    private void Start() {
-        list_nubp.Add(0);
-        list_nubp.Add(0);
-        list_nubp.Add(0.5f);
+    // private void Start() {
+    //     list_nubp.Add(0);
+    //     list_nubp.Add(0);
+    //     list_nubp.Add(0.5f);
 
-        list_speed.Add(0);
-        list_speed.Add(0.1f);
-        list_speed.Add(1f);
+    //     list_speed.Add(0);
+    //     list_speed.Add(0.1f);
+    //     list_speed.Add(1f);
 
-        list_strength.Add(0);
-        list_strength.Add(1.1f);
-        list_strength.Add(0.5f);
+    //     list_strength.Add(0);
+    //     list_strength.Add(0.1f);
+    //     list_strength.Add(0.5f);
 
-        list_health.Add(0);
-        list_health.Add(1.1f);
-        list_health.Add(0.2f);
-    }
+    //     list_health.Add(0);
+    //     list_health.Add(1.1f);
+    //     list_health.Add(0.2f);
+    // }
 
     public IEnumerator SpawnUnit()
     {
@@ -91,11 +91,27 @@ public class SpawningMobs : MonoBehaviour
     IEnumerator CreateUnitIntervalle(Transform spawner_pos)
     {
         print("Spawn");
-        for (int i = 0; i < number_unit_by_spawn; ++i)
+        if (number_unit_by_spawn > 15)
+            for (int i = 0; i < number_unit_by_spawn / 2; ++i)
+            {
+                GameObject mob = Instantiate(MobPrefab, spawner1);
+                mob.transform.localPosition = Vector3.zero;
+                mob.SetActive(true);
+
+                GameObject mob2 = Instantiate(MobPrefab, spawner2);
+                mob2.transform.localPosition = Vector3.zero;
+                mob2.SetActive(true);
+                yield return new WaitForSeconds(0.5f);
+            }
+        else
         {
-            GameObject mob = Instantiate(MobPrefab, spawner_pos);
-            mob.SetActive(true);
-            yield return new WaitForSeconds(0.5f);
+            for (int i = 0; i < number_unit_by_spawn; ++i)
+            {
+                GameObject mob = Instantiate(MobPrefab, spawner_pos);
+                mob.transform.localPosition = Vector3.zero;
+                mob.SetActive(true);
+                yield return new WaitForSeconds(0.5f);
+            }
         }
     }
 

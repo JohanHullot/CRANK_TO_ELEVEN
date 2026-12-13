@@ -11,7 +11,6 @@ public class MoveMob : MonoBehaviour
     AttackMob attack;
 
     bool is_ranged = false;
-    bool can_attacked = true;
     bool has_attacked = false;
     public float reload_coodown = 2f;
     float time_without_attack = 0f;
@@ -39,7 +38,6 @@ public class MoveMob : MonoBehaviour
         if (reload_coodown < time_without_attack)
         {
             has_attacked = false;
-            can_attacked = true;
             time_without_attack = 0;
         }
 
@@ -65,7 +63,6 @@ public class MoveMob : MonoBehaviour
                 GetComponent<Animator>().SetBool("IsAttacking", true);
                 attack.Attack_Anim();
                 has_attacked = true;
-                can_attacked = false;
                 time_without_attack = 0f;
             }
             return;

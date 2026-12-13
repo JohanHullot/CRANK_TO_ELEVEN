@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
 
@@ -10,14 +11,15 @@ public class GetDoomed : MonoBehaviour
     public GameObject ui_doom;
 
 
-    public SpawningMobs cac_spawner;
+    public List<SpawningMobs> spawners;
 
 
     public void StartToDoom()
     {
         StartCoroutine(set_hand());
         ui_doom.SetActive(true);
-        StartCoroutine(cac_spawner.SpawnUnit());
+        foreach (SpawningMobs spawner in spawners)
+            StartCoroutine(spawner.SpawnUnit());
     }
 
     IEnumerator set_hand()

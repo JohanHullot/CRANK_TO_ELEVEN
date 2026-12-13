@@ -20,6 +20,10 @@ public class StatsMob : MonoBehaviour
     public float defaultHealth = 10;
     float health = 1;
 
+    private void Start() {
+        UpdateStats();
+    }
+
 
 
     public void SetMult(float spMult, float stMult,float hMult)
