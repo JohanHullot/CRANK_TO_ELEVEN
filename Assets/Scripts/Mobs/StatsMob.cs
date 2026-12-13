@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.AI;
 
@@ -16,6 +17,8 @@ public class StatsMob : MonoBehaviour
 
     public float defaultStrength = 1;
     float strengh = 1;
+
+    public static event Action OnEnnemyKill;
     
     public float defaultHealth = 10;
     float health = 1;
@@ -84,6 +87,7 @@ public class StatsMob : MonoBehaviour
         if (health > 0)
             return;
         
+        OnEnnemyKill?.Invoke();
         Destroy(gameObject);
     }
 }

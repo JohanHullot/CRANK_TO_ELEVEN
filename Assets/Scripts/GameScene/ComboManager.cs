@@ -12,8 +12,12 @@ public class ComboManager : MonoBehaviour
     private float speedMultiplier;
     private float combo = 0;
     private double lastHitTime;
+    private float score = 0;
 
     public float Combo {get{return combo;}}
+    public float Score {get{return score;}}
+
+    public static event Action<int> OnScoreUpdate;
 
     void Awake()
     {
@@ -23,11 +27,13 @@ public class ComboManager : MonoBehaviour
     void OnEnable()
     {
         TriggerMob.OnTokenHit += UpdateCombo;
+        StatsMob.OnEnnemyKill += UpdateScore;
     }
 
     void OnDisable()
     {
         TriggerMob.OnTokenHit -= UpdateCombo;
+        StatsMob.OnEnnemyKill -= UpdateScore;
     }
 
     private void UpdateAnimSpeed()
@@ -41,6 +47,12 @@ public class ComboManager : MonoBehaviour
         anim.UpdateSpeed();
 
         Debug.Log("SPEED : X" + speedMultiplier);
+    }
+
+    private void UpdateScore()
+    {
+        score += combo * 10;
+        OnScoreUpdate?.Invoke((int)score);
     }
 
     private void UpdateCombo()
