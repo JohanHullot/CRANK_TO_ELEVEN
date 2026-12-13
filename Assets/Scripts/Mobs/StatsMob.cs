@@ -23,6 +23,9 @@ public class StatsMob : MonoBehaviour
     public float defaultHealth = 10;
     float health = 1;
 
+    public AttackMob attackMob;
+    public AudioSource outch_sound;
+
     private void Start() {
         UpdateStats();
     }
@@ -84,10 +87,16 @@ public class StatsMob : MonoBehaviour
     public void TakeAHit(float damage, float mult)
     {
         health -= (damage + playerStats.tokenDamage)* mult;
+        outch_sound.Play();
         if (health > 0)
             return;
         
         OnEnnemyKill?.Invoke();
         Destroy(gameObject);
+    }
+
+    public void PlayerTakeDamage()
+    {
+        playerStats.AddHealth(-(attackMob.damage + strengh + strenghAdditional));
     }
 }

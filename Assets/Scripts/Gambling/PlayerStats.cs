@@ -6,9 +6,13 @@ using UnityEngine;
 
 public class PlayerStats : MonoBehaviour
 {
+
+    public float health = 10;
     public int money = 0;
     public TextMeshProUGUI ui_money_number;
     public TextMeshProUGUI ui_money_supplementaries;
+
+    public TextMeshProUGUI ui_Heart;
     Coroutine v_anim_add_money;
     public int frustration = 0;
 
@@ -18,11 +22,23 @@ public class PlayerStats : MonoBehaviour
 
     public float tokenDamage = 1;
 
+    public Canvas deathUI;
+
 
     private void Start() {
         ui_money_supplementaries.enabled = false;
         ui_money_number.text = money.ToString();
+        ui_Heart.text = ((int)health).ToString();
     }
+
+    public void AddHealth(float h)
+    {
+        health += h;
+        if (health < 0)
+            deathUI.enabled = true;
+        ui_Heart.text = ((int)health).ToString();
+    }
+
 
     public void Add_Money(int nb)
     {
