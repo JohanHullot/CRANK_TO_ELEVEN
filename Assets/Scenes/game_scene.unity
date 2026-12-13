@@ -3833,7 +3833,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9b2484221eb7b824ea1ebab83d5d0ad3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StatsMob
-  playerStats: {fileID: 0}
+  playerStats: {fileID: 1892282346}
   defaultSpeed: 5
   defaultStrength: 1
   defaultHealth: 1
@@ -7496,7 +7496,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9b2484221eb7b824ea1ebab83d5d0ad3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StatsMob
-  playerStats: {fileID: 0}
+  playerStats: {fileID: 1892282346}
   defaultSpeed: 5
   defaultStrength: 1
   defaultHealth: 10
@@ -7549,7 +7549,7 @@ MonoBehaviour:
   MobPrefab: {fileID: 338776828}
   cancel: 1
   reload_time_spawning: 15
-  reload_timer_spawning: 15
+  reload_timer_spawning: 14.5
   number_unit_by_spawn: 1
   list_nubp:
   - 0.5
@@ -21123,7 +21123,7 @@ AudioSource:
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: 6d581ca7173d40236bfcfffb6827bdca, type: 3}
   m_PlayOnAwake: 0
-  m_Volume: 0.25
+  m_Volume: 0.2
   m_Pitch: 1
   Loop: 1
   Mute: 0
@@ -22767,7 +22767,7 @@ MonoBehaviour:
   MobPrefab: {fileID: 5845882308706413226}
   cancel: 1
   reload_time_spawning: 10
-  reload_timer_spawning: 10
+  reload_timer_spawning: 9.5
   number_unit_by_spawn: 1
   list_nubp:
   - 1
@@ -26769,7 +26769,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9b2484221eb7b824ea1ebab83d5d0ad3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StatsMob
-  playerStats: {fileID: 0}
+  playerStats: {fileID: 1892282346}
   defaultSpeed: 5
   defaultStrength: 1
   defaultHealth: 1

@@ -20,7 +20,7 @@ public class GetDoomed : MonoBehaviour
         ui_doom.SetActive(true);
         foreach (SpawningMobs spawner in spawners)
             StartCoroutine(spawner.SpawnUnit());
-        StartCoroutine(PlayMusicAfterDelay(2f));
+        StartCoroutine(PlayMusicAfterDelay(1.2f));
     }
 
     IEnumerator set_hand()
@@ -30,7 +30,7 @@ public class GetDoomed : MonoBehaviour
         while (hands.transform.localPosition != hands_finale_pos)
         {
             yield return new WaitForNextFrameUnit();
-            hands.transform.localPosition = Vector3.Lerp(hands.transform.localPosition, hands_finale_pos, Time.deltaTime * 10);
+            hands.transform.localPosition = Vector3.Lerp(hands.transform.localPosition, hands_finale_pos, Time.deltaTime * 5);
         }
     }
 
