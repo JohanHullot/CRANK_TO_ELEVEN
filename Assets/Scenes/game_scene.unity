@@ -18629,7 +18629,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AmmoManager
   tokenPrefab: {fileID: 493684266069331992, guid: 5f56957bcb53c9c7e934a606a25875fd, type: 3}
-  count: 67
+  count: 250
   stacks:
   - {x: -0.026, y: 0.01, z: 0.035}
   - {x: 0.024, y: 0, z: 0.021}
