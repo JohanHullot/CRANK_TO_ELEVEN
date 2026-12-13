@@ -2338,9 +2338,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ComboManager
   anim: {fileID: 2001473340}
-  comboResetTime: 60
+  comboResetTime: 30
   maxSpeedMultiplier: 8
-  comboToMultiplierRatio: 50
+  comboToMultiplierRatio: 100
 --- !u!4 &182477652
 Transform:
   m_ObjectHideFlags: 0
@@ -20119,7 +20119,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AmmoManager
   tokenPrefab: {fileID: 493684266069331992, guid: 5f56957bcb53c9c7e934a606a25875fd, type: 3}
-  count: 250
+  count: 50
   stacks:
   - {x: -0.026, y: 0.01, z: 0.035}
   - {x: 0.024, y: 0, z: 0.021}

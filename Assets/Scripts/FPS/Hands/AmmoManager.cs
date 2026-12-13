@@ -20,6 +20,24 @@ public class AmmoManager : MonoBehaviour
         new List<GameObject>()
     };
 
+    void OnEnable()
+    {
+        StatsMob.OnEnnemyKill += GetAmmo;
+    }
+
+    void OnDisable()
+    {
+        StatsMob.OnEnnemyKill -= GetAmmo;
+    }
+
+    private void GetAmmo()
+    {
+        for (int i = 0; i < 5; i++)
+        {
+            AddAmmo();
+        }
+    }
+
     void Start()
     {
         SpawnAmmo();
