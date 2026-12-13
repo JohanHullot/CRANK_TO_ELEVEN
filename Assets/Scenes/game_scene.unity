@@ -24278,7 +24278,7 @@ MonoBehaviour:
   ui_money_number: {fileID: 1107133832}
   ui_money_supplementaries: {fileID: 1461526253}
   ui_Heart: {fileID: 851444735}
-  frustration: 10
+  frustration: 0
   breakingGambling: {fileID: 1943374124}
   ui_frustration_bar: {fileID: 866569283}
   tokenDamage: 1
