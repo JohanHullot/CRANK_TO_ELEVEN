@@ -24657,12 +24657,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 697165226d83155459daa97caf35e06f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerStats
-  health: 10
+  health: 100
   money: 20
   ui_money_number: {fileID: 1107133832}
   ui_money_supplementaries: {fileID: 1461526253}
   ui_Heart: {fileID: 851444735}
-  frustration: 10
+  frustration: 0
   breakingGambling: {fileID: 1943374124}
   ui_frustration_bar: {fileID: 866569283}
   tokenDamage: 1
