@@ -90,11 +90,11 @@ ModelImporter:
       maskSource: {instanceID: 0}
       additiveReferencePoseFrame: 0
     - serializedVersion: 16
-      name: brokenIdle
+      name: Idle
       takeName: Scene
       internalID: 723096430288179899
       firstFrame: 73
-      lastFrame: 77
+      lastFrame: 73
       wrapMode: 0
       orientationOffsetY: 0
       level: 0

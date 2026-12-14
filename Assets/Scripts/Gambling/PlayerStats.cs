@@ -35,7 +35,12 @@ public class PlayerStats : MonoBehaviour
     {
         health += h;
         if (health < 0)
+        {
             deathUI.enabled = true;
+            GetComponent<MovePlayer>().enabled = false;
+            breakingGambling.getDoomed.hands.SetActive(false);
+        }
+            
         ui_Heart.text = ((int)health).ToString();
     }
 
